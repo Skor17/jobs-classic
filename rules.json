@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "origin", "operation": "remove" },
+        { "header": "referer", "operation": "set", "value": "https://www.linkedin.com/jobs/search" }
+      ]
+    },
+    "condition": {
+      "urlFilter": "|https://www.linkedin.com/jobs-guest/",
+      "resourceTypes": ["xmlhttprequest"],
+      "excludedInitiatorDomains": ["linkedin.com"]
+    }
+  }
+]

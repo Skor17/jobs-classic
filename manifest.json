@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Jobs Classic",
+  "version": "1.1.0",
+  "description": "Brings back the classic LinkedIn job search: keyword search, real filters, list on the left, job details on the right.",
+  "permissions": ["storage", "webNavigation", "declarativeNetRequest"],
+  "host_permissions": ["https://www.linkedin.com/*", "https://*.linkedin.com/*", "https://media.licdn.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open LinkedIn Jobs Classic",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "guest_headers", "enabled": true, "path": "rules.json" }
+    ]
+  }
+}

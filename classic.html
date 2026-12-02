@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jobs Classic</title>
+  <link rel="stylesheet" href="classic.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="classic.html" title="Jobs Classic home"><span class="brand__mark">in</span><span class="brand__text">Jobs <b>Classic</b></span></a>
+      <form id="searchForm" class="search" autocomplete="off">
+        <label class="search__field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.41 18.59l-5.27-5.28A6.83 6.83 0 0017 10a7 7 0 10-7 7 6.85 6.85 0 003.31-.86l5.28 5.27a2 2 0 002.82-2.82zM5 10a5 5 0 115 5 5 5 0 01-5-5z"/></svg>
+          <input id="kw" type="text" placeholder="Title, skill or company" aria-label="Search by title, skill, or company">
+        </label>
+        <label class="search__field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1114.5 9 2.5 2.5 0 0112 11.5z"/></svg>
+          <input id="loc" type="text" placeholder="City, state, or country" aria-label="City, state, or country" role="combobox" aria-autocomplete="list" aria-controls="locSuggest">
+          <ul id="locSuggest" class="suggest" role="listbox" hidden></ul>
+        </label>
+        <button type="submit" class="btn btn--primary">Search</button>
+      </form>
+      <div class="topbar__right">
+        <a id="openNew" class="link-muted" href="https://www.linkedin.com/jobs/?ljc_skip=1" target="_blank" rel="noopener" title="Open LinkedIn's new Jobs page without redirecting">New LinkedIn view ↗</a>
+        <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 000-2l2.1-1.6a.5.5 0 00.1-.6l-2-3.5a.5.5 0 00-.6-.2l-2.5 1a7.3 7.3 0 00-1.7-1l-.4-2.6a.5.5 0 00-.5-.5h-4a.5.5 0 00-.5.4l-.4 2.7a7.3 7.3 0 00-1.7 1l-2.5-1a.5.5 0 00-.6.2l-2 3.5a.5.5 0 00.1.6L4.6 11a7.6 7.6 0 000 2l-2.1 1.6a.5.5 0 00-.1.6l2 3.5a.5.5 0 00.6.2l2.5-1a7.3 7.3 0 001.7 1l.4 2.6a.5.5 0 00.5.5h4a.5.5 0 00.5-.4l.4-2.7a7.3 7.3 0 001.7-1l2.5 1a.5.5 0 00.6-.2l2-3.5a.5.5 0 00-.1-.6zM12 15.5a3.5 3.5 0 113.5-3.5 3.5 3.5 0 01-3.5 3.5z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="filterbar">
+      <div class="filterbar__inner" id="filterbar"></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="results" aria-label="Job results">
+      <div class="results__header">
+        <div>
+          <h1 id="resultsTitle" class="results__title">Search for jobs</h1>
+          <div id="resultsSub" class="results__sub"></div>
+        </div>
+      </div>
+      <div id="status" class="status" hidden></div>
+      <ul id="list" class="list"></ul>
+      <nav id="pager" class="pager" aria-label="Pages"></nav>
+    </section>
+
+    <section id="detail" class="detail" aria-label="Job details">
+      <div class="detail__empty">
+        <div class="detail__empty-icon">💼</div>
+        <p>Search for a job title or skill, then pick a job on the left to see the full posting here.</p>
+        <p class="hint">Tip: use <kbd>j</kbd> / <kbd>k</kbd> or <kbd>↓</kbd> / <kbd>↑</kbd> to move through the list.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settings" class="modal">
+    <form method="dialog" class="modal__body">
+      <h2>Settings</h2>
+      <label class="check"><input type="checkbox" id="setAutoRedirect"> Send LinkedIn's new job search to Classic automatically</label>
+      <label class="check"><input type="checkbox" id="setJobsHome"> Also send the Jobs tab (linkedin.com/jobs) to Classic</label>
+      <label class="check"><input type="checkbox" id="setButton"> Show the “Classic Jobs” button on LinkedIn job pages</label>
+      <label class="check"><input type="checkbox" id="setHideViewed"> Hide jobs I've already opened</label>
+      <h3>Hidden companies</h3>
+      <ul id="hiddenCompanies" class="chips"></ul>
+      <p class="hint" id="hiddenCompaniesEmpty">None. Use “Hide company” on a job to stop seeing its postings.</p>
+      <h3>Hidden jobs</h3>
+      <p class="hint"><span id="hiddenJobsCount">0</span> hidden · <button type="button" class="linkbtn" id="clearHiddenJobs">Show them again</button></p>
+      <h3>History</h3>
+      <p class="hint"><span id="viewedCount">0</span> jobs marked as viewed · <button type="button" class="linkbtn" id="clearViewed">Clear</button></p>
+      <div class="modal__actions"><button class="btn btn--primary" value="close">Done</button></div>
+    </form>
+  </dialog>
+
+  <script src="classic.js"></script>
+</body>
+</html>
